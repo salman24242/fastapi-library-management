@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from .database import create_tables
-from .routers import books, members, borrows
+from .routers import books, members, borrows, health
 
 # Create tables
 create_tables()
@@ -16,6 +16,7 @@ app = FastAPI(
 app.include_router(books.router)
 app.include_router(members.router)
 app.include_router(borrows.router)
+app.include_router(health.router)
 
 
 @app.get("/")
